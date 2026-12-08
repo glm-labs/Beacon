@@ -93,5 +93,8 @@
   "rbac.group.admin": "Group Admin",
   "rbac.team.viewer": "Team Viewer",
   "rbac.team.responder": "Team Responder",
-  "rbac.team.manager": "Team Manager"
+  "rbac.team.manager": "Team Manager",
+  "users.row.pushover_devices": "Pushover devices: {devices}",
+  "users.form.pushover_devices": "Pushover devices",
+  "users.form.pushover_devices_placeholder": "All devices"
 }

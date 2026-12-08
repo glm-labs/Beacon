@@ -293,6 +293,7 @@ def update_user(user_id, data):
         "slack_user_id",
         "mattermost_user_id",
         "pushover_user_key",
+        "pushover_devices",
         "notify_oncall_shift_start_email",
         "notify_oncall_shift_end_email",
         "notify_oncall_shift_start_mattermost",

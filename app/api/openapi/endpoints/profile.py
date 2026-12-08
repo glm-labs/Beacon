@@ -141,6 +141,14 @@ PROFILE_SCHEMA = {
             ),
             "example": "uQiZ1s2t3u4v5w6x7y8z9a0b1c",
         },
+        "pushover_devices": {
+            "type": "string",
+            "nullable": True,
+            "description": (
+                "Pushover device names, comma-separated. A personal Pushover page goes only to these devices of the account; empty means all devices. POST /api/profile/pushover/devices lists the names Pushover knows."
+            ),
+            "example": "iphone,ipad",
+        },
         "active": {
             "type": "boolean",
             "readOnly": True,
@@ -240,6 +248,47 @@ PROFILE_UPDATE_SCHEMA = {
             "type": "string",
             "nullable": True,
             "example": "uQiZ1s2t3u4v5w6x7y8z9a0b1c",
+        },
+        "pushover_devices": {
+            "type": "string",
+            "nullable": True,
+            "description": (
+                "Pushover device names, comma-separated. A personal Pushover page goes only to these devices of the account; empty means all devices. POST /api/profile/pushover/devices lists the names Pushover knows. Accepts a comma-separated string or a list of names; "
+                "each name is up to 25 letters, digits, '_' or '-'."
+            ),
+            "example": "iphone,ipad",
+        },
+    },
+}
+
+
+PUSHOVER_DEVICE_LOOKUP_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "pushover_user_key": {
+            "type": "string",
+            "nullable": True,
+            "description": "Key to look up. Leave out to use the saved key.",
+            "example": "uQiZ1s2t3u4v5w6x7y8z9a0b1c",
+        },
+    },
+}
+
+
+PUSHOVER_DEVICE_LIST_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "devices": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Active device names Pushover knows for the key.",
+            "example": ["iphone", "ipad"],
+        },
+        "selected": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Device names saved in the profile.",
+            "example": ["iphone"],
         },
     },
 }
@@ -508,6 +557,34 @@ def paths():
                     "200": response("Updated current user profile.", PROFILE_SCHEMA),
                     "400": response("Validation error.", ERROR_SCHEMA),
                     "401": response("Valid JWT token is required.", ERROR_SCHEMA),
+                },
+            },
+        },
+        "/api/profile/pushover/devices": {
+            "post": {
+                "tags": ["profile"],
+                "summary": "List Pushover devices",
+                "description": (
+                    "Asks Pushover which devices belong to a user key, the one "
+                    "in the body or else the saved one. Changes nothing; save "
+                    "the picked names as pushover_devices with PUT /api/profile."
+                ),
+                "operationId": "listProfilePushoverDevices",
+                "security": [{"bearerAuth": []}],
+                "requestBody": json_body(
+                    "Optional user key to look up.",
+                    PUSHOVER_DEVICE_LOOKUP_SCHEMA,
+                    required=False,
+                ),
+                "responses": {
+                    "200": response("Device names.", PUSHOVER_DEVICE_LIST_SCHEMA),
+                    "400": response(
+                        "No user key, or Pushover refused it.",
+                        ERROR_SCHEMA,
+                    ),
+                    "401": response("Valid JWT token is required.", ERROR_SCHEMA),
+                    "409": response("Pushover is not configured.", ERROR_SCHEMA),
+                    "502": response("Pushover could not be reached.", ERROR_SCHEMA),
                 },
             },
         },

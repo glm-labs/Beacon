@@ -93,5 +93,8 @@
   "rbac.group.admin": "Администратор группы",
   "rbac.team.viewer": "Наблюдатель команды",
   "rbac.team.responder": "Участник реагирования",
-  "rbac.team.manager": "Менеджер команды"
+  "rbac.team.manager": "Менеджер команды",
+  "users.row.pushover_devices": "Устройства Pushover: {devices}",
+  "users.form.pushover_devices": "Устройства Pushover",
+  "users.form.pushover_devices_placeholder": "Все устройства"
 }

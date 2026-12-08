@@ -231,5 +231,15 @@
   "profile.oncall.next_backup": "Nächste Eskalations-Backup-Shifts",
   "profile.oncall.no_next_backup": "Keine bevorstehende Eskalationssicherung verschiebt sich im ausgewählten Lookahead-Fenster.",
   "profile.push.device_placeholder": "Mein Laptop, Arbeitstelefon...",
-  "profile.rules.pushover": "Pushover"
+  "profile.rules.pushover": "Pushover",
+  "profile.fields.pushover_devices": "Pushover-Geräte",
+  "profile.fields.pushover_devices_help": "Nur diese Geräte deines Pushover-Kontos erhalten Alarme. Leer bedeutet alle Geräte.",
+  "profile.pushover_devices.all": "Alle Geräte",
+  "profile.pushover_devices.load": "Geräte laden",
+  "profile.pushover_devices.loading": "Pushover wird gefragt...",
+  "profile.pushover_devices.loaded": "Wähle die Geräte, die Alarme erhalten sollen, und speichere.",
+  "profile.pushover_devices.none": "Pushover kennt für diesen Schlüssel keine aktiven Geräte.",
+  "profile.pushover_devices.unknown": "Pushover kennt nicht: {names}. Alarme schlagen fehl, bis das korrigiert ist.",
+  "profile.pushover_devices.failed": "Die Geräte konnten nicht geladen werden.",
+  "profile.pushover_devices.save_hint": "Profil speichern, um es zu übernehmen."
 }

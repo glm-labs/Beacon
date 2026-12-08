@@ -141,6 +141,9 @@ class User(SoftDeleteModel):
     slack_user_id = CharField(null=True)
     mattermost_user_id = CharField(null=True)
     pushover_user_key = CharField(null=True)
+    # Comma-separated Pushover device names; empty means all of the
+    # user's devices. See app/notifiers/pushover/devices.py.
+    pushover_devices = CharField(null=True)
     notify_oncall_shift_start_email = BooleanField(default=True)
     notify_oncall_shift_end_email = BooleanField(default=True)
     notify_oncall_shift_start_mattermost = BooleanField(default=True)

@@ -280,6 +280,13 @@ function renderAdminUserMessengers(user) {
             .addClass("details-meta")
             .text(i18n.t("users.row.pushover", {id: user.pushover_user_key || "-"}))
     );
+    if (user.pushover_devices) {
+        box.append(
+            $("<div>")
+                .addClass("details-meta")
+                .text(i18n.t("users.row.pushover_devices", {devices: user.pushover_devices.split(",").join(", ")}))
+        );
+    }
 
     return box;
 }
@@ -559,6 +566,7 @@ function collectAdminUserPayload() {
         slack_user_id: $("#admin-user-slack").val().trim() || null,
         mattermost_user_id: $("#admin-user-mattermost").val().trim() || null,
         pushover_user_key: $("#admin-user-pushover").val().trim() || null,
+        pushover_devices: $("#admin-user-pushover-devices").val().trim() || null,
         password: $("#admin-user-password").val() || null,
         is_admin: $("#admin-user-is-admin").is(":checked"),
         active: $("#admin-user-active").is(":checked"),
@@ -637,6 +645,7 @@ function fillAdminUserForm(user) {
     $("#admin-user-slack").val(user.slack_user_id || "");
     $("#admin-user-mattermost").val(user.mattermost_user_id || "");
     $("#admin-user-pushover").val(user.pushover_user_key || "");
+    $("#admin-user-pushover-devices").val(String(user.pushover_devices || "").split(",").filter(Boolean).join(", "));
     $("#admin-user-password").val("");
     $("#admin-user-is-admin").prop("checked", !!user.is_admin);
     $("#admin-user-active").prop("checked", !!user.active);
@@ -721,6 +730,7 @@ function setAdminUserActive(user, active) {
                 slack_user_id: user.slack_user_id || null,
                 mattermost_user_id: user.mattermost_user_id || null,
                 pushover_user_key: user.pushover_user_key || null,
+                pushover_devices: user.pushover_devices || null,
                 password: null,
                 is_admin: !!user.is_admin,
                 active: active,
@@ -746,6 +756,7 @@ function resetAdminUserForm() {
     $("#admin-user-slack").val("");
     $("#admin-user-mattermost").val("");
     $("#admin-user-pushover").val("");
+    $("#admin-user-pushover-devices").val("");
     $("#admin-user-password").val("");
     $("#admin-user-is-admin").prop("checked", false);
     $("#admin-user-active").prop("checked", true).prop("disabled", false);

@@ -74,6 +74,32 @@ Users who never make a rule can still be paged by Pushover through
 `[notifications] default_rules`, for everyone whose profile has a Pushover
 user key. See [Default notification rules](../getting-started/configuration.md#default-notification-rules).
 
+### Only some devices
+
+A Pushover user key reaches every device on that Pushover account. When
+someone shares their account (a family member on the same login, a tablet
+at home), everyone on it gets every page, and can tap **Acknowledge** on an
+emergency page in the user's name.
+
+**Pushover devices** on the profile, under the user key, limits personal
+pages to the devices picked there. **Load devices** asks Pushover which
+devices the key has; tick the ones that should be paged and save. Empty
+keeps the old behaviour: all devices. Through the API it is
+`pushover_devices` on `PUT /api/profile` (or `PUT /api/admin/users/{id}`),
+a comma-separated string or a list, and `POST /api/profile/pushover/devices`
+lists the names Pushover knows.
+
+The names must match Pushover's exactly. When a device is renamed or
+removed in Pushover, Pushover refuses every message for a name it no longer
+knows, so the page fails (visible in the alert's notification deliveries)
+instead of going to all devices. Load the devices again and save after
+changing them in Pushover. Acknowledged and resolved updates follow the
+same choice.
+
+This applies to personal rules. A shared channel sends to its `target` key
+(usually a delivery group) as before; Pushover delivery groups choose a
+device per member in the group's own settings.
+
 ## Sounds
 
 Without a `sound`, Pushover plays the receiving device's default sound,
@@ -179,7 +205,10 @@ Check:
 3. `app_token` resolves to something — channel config or
    `[pushover] app_token`.
 4. `target` is a valid Pushover user or delivery-group key.
-5. For 1-tap acknowledge: `public_base_url` is reachable from Pushover's
+5. A personal page that Pushover refuses over the device: a name in the
+   user's **Pushover devices** no longer exists in Pushover. Load the
+   devices again on the profile and save.
+6. For 1-tap acknowledge: `public_base_url` is reachable from Pushover's
    servers, and `[pushover] action_secret` is set.
-6. For source writeback: see [Zabbix
+7. For source writeback: see [Zabbix
    integration](zabbix.md#acknowledge-writeback) troubleshooting.

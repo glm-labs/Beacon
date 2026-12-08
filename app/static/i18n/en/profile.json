@@ -231,5 +231,15 @@
   "profile.oncall.next_backup": "Next escalation backup shifts",
   "profile.oncall.no_next_backup": "No upcoming escalation backup shifts in the selected lookahead window.",
   "profile.push.device_placeholder": "My laptop, work phone...",
-  "profile.rules.pushover": "Pushover"
+  "profile.rules.pushover": "Pushover",
+  "profile.fields.pushover_devices": "Pushover devices",
+  "profile.fields.pushover_devices_help": "Only these devices of your Pushover account get pages. Empty means all devices.",
+  "profile.pushover_devices.all": "All devices",
+  "profile.pushover_devices.load": "Load devices",
+  "profile.pushover_devices.loading": "Asking Pushover...",
+  "profile.pushover_devices.loaded": "Tick the devices that should get pages, then save.",
+  "profile.pushover_devices.none": "Pushover lists no active devices for this key.",
+  "profile.pushover_devices.unknown": "Pushover does not know: {names}. Pages fail until you fix this.",
+  "profile.pushover_devices.failed": "Could not load the devices.",
+  "profile.pushover_devices.save_hint": "Save the profile to apply."
 }
