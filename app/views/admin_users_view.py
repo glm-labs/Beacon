@@ -239,6 +239,12 @@ def admin_update_user(user_id):
         return error
 
     data = payload.model_dump()
+    # Clients written before this field send the whole user without it (the
+    # admin UI did, and so does config tooling that carries contact fields
+    # through). Leaving it out must keep the devices the user picked on their
+    # profile, not clear them.
+    if "pushover_devices" not in payload.model_fields_set:
+        data.pop("pushover_devices", None)
     group_update_requested = "group_id" in payload.model_fields_set
     group_id = data.pop("group_id", None)
     group_role = data.pop("group_role", GROUP_VIEWER_ROLE)

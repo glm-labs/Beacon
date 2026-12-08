@@ -10,6 +10,7 @@ from app.api.schemas.limits import (
     USERNAME_MIN_LENGTH,
     normalize_phone,
 )
+from app.notifiers.pushover.devices import normalize_pushover_devices
 from app.api.schemas.roles import (
     GROUP_ASSIGNABLE_BY_USER_ADMIN_PATTERN,
     GROUP_ROLE_PATTERN,
@@ -50,12 +51,19 @@ class UserFieldsSchema(ApiModel):
         default=None,
         max_length=CONTACT_ID_MAX_LENGTH,
     )
+    pushover_devices: str | None = None
 
     @field_validator("phone")
     @classmethod
     def validate_phone_field(cls, value):
         """Validate user phone number."""
         return normalize_phone(value)
+
+    @field_validator("pushover_devices", mode="before")
+    @classmethod
+    def validate_pushover_devices_field(cls, value):
+        """Store Pushover device names as one comma-separated string."""
+        return normalize_pushover_devices(value)
 
 
 class UserCreateSchema(UserFieldsSchema):

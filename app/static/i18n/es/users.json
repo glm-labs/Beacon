@@ -93,5 +93,8 @@
   "rbac.group.admin": "Administrador de grupo",
   "rbac.team.viewer": "Visor de equipo",
   "rbac.team.responder": "Respondedor de equipo",
-  "rbac.team.manager": "Responsable de equipo"
+  "rbac.team.manager": "Responsable de equipo",
+  "users.row.pushover_devices": "Dispositivos de Pushover: {devices}",
+  "users.form.pushover_devices": "Dispositivos de Pushover",
+  "users.form.pushover_devices_placeholder": "Todos los dispositivos"
 }

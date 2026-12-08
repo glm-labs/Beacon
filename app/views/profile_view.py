@@ -3,9 +3,15 @@ from datetime import timedelta
 from flask import Blueprint, jsonify, request
 
 from app.api.schemas.auth import ChangePasswordSchema
-from app.api.schemas.profile import ActiveGroupSchema, ProfileTokenCreateSchema, ProfileUpdateSchema
+from app.api.schemas.profile import (
+    ActiveGroupSchema,
+    ProfileTokenCreateSchema,
+    ProfileUpdateSchema,
+    PushoverDeviceLookupSchema,
+)
 from app.login import hash_password, verify_password
 from app.modules.db import groups_repo, tokens_repo, users_repo
+from app.notifiers.pushover.devices import PushoverDeviceLookupError, list_pushover_devices
 from app.services.integrations.auth import create_raw_token, hash_token
 from app.services.api_token_scopes import (
     ALLOWED_PROFILE_TOKEN_SCOPES,
@@ -16,7 +22,7 @@ from app.services.audit import write_audit
 from app.services.rbac import can_read_group
 from app.services.serializers.users import serialize_user
 from app.services.serializers.tokens import serialize_api_token
-from app.services.validation import validate_body
+from app.services.validation import make_error_response, validate_body
 from app.services.user_oncall_status import get_user_oncall_status
 from app.modules.common import utc_now
 
@@ -130,6 +136,41 @@ def update_profile():
     write_audit("profile.update", object_type="user", object_id=user.id, user_id=user.id, data=data)
 
     return jsonify(serialize_profile(user))
+
+
+@profile_bp.route("/pushover/devices", methods=["POST"])
+def lookup_profile_pushover_devices():
+    """
+    List the devices Pushover knows for a user key.
+
+    Uses the key in the body when there is one, otherwise the saved key.
+    Changes nothing: picking devices is saved with PUT /api/profile.
+    """
+
+    payload, error = validate_body(PushoverDeviceLookupSchema, allow_empty=True)
+    if error:
+        return error
+
+    user_key = payload.pushover_user_key
+    if not str(user_key or "").strip():
+        user_key = request.current_user.pushover_user_key
+
+    try:
+        devices = list_pushover_devices(user_key)
+    except PushoverDeviceLookupError as exc:
+        return make_error_response(
+            error=exc.error,
+            message=exc.message,
+            status_code=exc.status_code,
+        )
+
+    selected = [
+        name
+        for name in str(request.current_user.pushover_devices or "").split(",")
+        if name
+    ]
+
+    return jsonify({"devices": devices, "selected": selected})
 
 
 @profile_bp.route("/change-password", methods=["POST"])

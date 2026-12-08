@@ -93,5 +93,8 @@
   "rbac.group.admin": "Gruppenadministrator",
   "rbac.team.viewer": "Teamleser",
   "rbac.team.responder": "Team-Einsatzkraft",
-  "rbac.team.manager": "Teammanager"
+  "rbac.team.manager": "Teammanager",
+  "users.row.pushover_devices": "Pushover-Geräte: {devices}",
+  "users.form.pushover_devices": "Pushover-Geräte",
+  "users.form.pushover_devices_placeholder": "Alle Geräte"
 }

@@ -231,5 +231,15 @@
   "profile.oncall.next_backup": "Следующие смены резерва эскалации",
   "profile.oncall.no_next_backup": "В выбранном периоде будущих смен резерва эскалации нет.",
   "profile.push.device_placeholder": "Мой ноутбук, рабочий телефон...",
-  "profile.rules.pushover": "Pushover"
+  "profile.rules.pushover": "Pushover",
+  "profile.fields.pushover_devices": "Устройства Pushover",
+  "profile.fields.pushover_devices_help": "Оповещения получают только эти устройства вашего аккаунта Pushover. Пусто — все устройства.",
+  "profile.pushover_devices.all": "Все устройства",
+  "profile.pushover_devices.load": "Загрузить устройства",
+  "profile.pushover_devices.loading": "Запрос к Pushover...",
+  "profile.pushover_devices.loaded": "Отметьте устройства для оповещений и сохраните.",
+  "profile.pushover_devices.none": "У Pushover нет активных устройств для этого ключа.",
+  "profile.pushover_devices.unknown": "Pushover не знает: {names}. Оповещения не будут доставлены, пока это не исправлено.",
+  "profile.pushover_devices.failed": "Не удалось загрузить устройства.",
+  "profile.pushover_devices.save_hint": "Сохраните профиль, чтобы применить."
 }

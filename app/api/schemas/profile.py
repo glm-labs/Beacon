@@ -4,6 +4,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pydantic import EmailStr, Field, field_validator
 
 from app.api.schemas.base import ApiModel
+from app.notifiers.pushover.devices import normalize_pushover_devices
 from app.i18n import normalize_locale
 from app.ui_preferences import normalize_theme
 from app.api.schemas.limits import (
@@ -14,6 +15,19 @@ from app.api.schemas.limits import (
     TOKEN_NAME_MIN_LENGTH,
     normalize_phone,
 )
+
+
+class PushoverDeviceLookupSchema(ApiModel):
+    """Look up the Pushover devices of a user key.
+
+    Without a key the saved one is used, so the profile form can check a key
+    before saving it and a saved key can be checked with an empty body.
+    """
+
+    pushover_user_key: Optional[str] = Field(
+        default=None,
+        max_length=CONTACT_ID_MAX_LENGTH,
+    )
 
 
 class ProfileUpdateSchema(ApiModel):
@@ -47,6 +61,7 @@ class ProfileUpdateSchema(ApiModel):
         default=None,
         max_length=CONTACT_ID_MAX_LENGTH,
     )
+    pushover_devices: Optional[str] = None
     notify_oncall_shift_start_email: bool | None = None
     notify_oncall_shift_end_email: bool | None = None
     notify_oncall_shift_start_mattermost: bool | None = None
@@ -56,6 +71,12 @@ class ProfileUpdateSchema(ApiModel):
     def validate_phone_field(cls, value):
         """Validate profile phone number."""
         return normalize_phone(value)
+
+    @field_validator("pushover_devices", mode="before")
+    @classmethod
+    def validate_pushover_devices_field(cls, value):
+        """Store Pushover device names as one comma-separated string."""
+        return normalize_pushover_devices(value)
 
     @field_validator("timezone")
     @classmethod

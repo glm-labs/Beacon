@@ -31,6 +31,7 @@ def serialize_user(user, groups=None):
         "slack_user_id": user.slack_user_id,
         "mattermost_user_id": user.mattermost_user_id,
         "pushover_user_key": getattr(user, "pushover_user_key", None),
+        "pushover_devices": getattr(user, "pushover_devices", None),
         "active": user.active,
         "is_admin": user.is_admin,
         "active_group_id": user.active_group.id if user.active_group else None,

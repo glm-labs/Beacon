@@ -122,6 +122,27 @@
     font-weight: 600;
 }
 
+.profile-pushover-devices-row {
+    display: flex;
+    gap: 8px;
+}
+
+.profile-pushover-devices-row .input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* .form-check-row sets display: flex, which beats the hidden attribute. */
+body.md-theme #profile-pushover-device-options[hidden] {
+    display: none;
+}
+
+.profile-pushover-device-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
 @media (max-width: 1300px) {
     .profile-layout-grid {
         grid-template-columns: 1fr;

@@ -231,5 +231,15 @@
   "profile.oncall.next_backup": "Prochains relais d’escalade",
   "profile.oncall.no_next_backup": "Aucun relais d’escalade à venir dans la fenêtre sélectionnée.",
   "profile.push.device_placeholder": "Mon ordinateur portable, mon téléphone professionnel...",
-  "profile.rules.pushover": "Pushover"
+  "profile.rules.pushover": "Pushover",
+  "profile.fields.pushover_devices": "Appareils Pushover",
+  "profile.fields.pushover_devices_help": "Seuls ces appareils de votre compte Pushover reçoivent les alertes. Vide : tous les appareils.",
+  "profile.pushover_devices.all": "Tous les appareils",
+  "profile.pushover_devices.load": "Charger les appareils",
+  "profile.pushover_devices.loading": "Interrogation de Pushover...",
+  "profile.pushover_devices.loaded": "Cochez les appareils qui doivent recevoir les alertes, puis enregistrez.",
+  "profile.pushover_devices.none": "Pushover ne connaît aucun appareil actif pour cette clé.",
+  "profile.pushover_devices.unknown": "Pushover ne connaît pas : {names}. Les alertes échouent tant que ce n'est pas corrigé.",
+  "profile.pushover_devices.failed": "Impossible de charger les appareils.",
+  "profile.pushover_devices.save_hint": "Enregistrez le profil pour appliquer."
 }

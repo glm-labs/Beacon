@@ -7,7 +7,8 @@ Pushover is used two ways in this app, both through this one notifier:
   *group* key so an on-call rotation's members all receive the page;
 - as a personal notification rule (DIRECT_NOTIFIERS in
   app/services/notifications/rules.py) -- an individual's own Pushover user
-  key, alongside email and voice-call as personal follow-up methods.
+  key, alongside email and voice-call as personal follow-up methods,
+  limited to the devices the user picked (User.pushover_devices) when set.
 
 `channel` is a real NotificationChannel row in the first case and a
 SimpleNamespace stand-in (see rules.build_direct_channel_config) in the
@@ -29,6 +30,7 @@ stops firing -- see app/notifiers/pushover/emergency.py.
 from app.modules.db.models import NotificationChannel
 from app.notifiers.base import BaseNotifier
 from app.notifiers.pushover.actions import build_pushover_action_signature
+from app.notifiers.pushover.devices import normalize_pushover_devices
 from app.notifiers.pushover.emergency import emergency_tag
 from app.notifiers.pushover.sounds import normalize_sound_map
 from app.services.alerts.priority import format_alert_title_with_priority
@@ -97,6 +99,10 @@ class PushoverNotifier(BaseNotifier):
             "message": _clip(text, MAX_MESSAGE),
             "priority": priority,
         }
+
+        device = normalize_pushover_devices(config.get("device"))
+        if device:
+            payload["device"] = device
 
         sound = self._sound_for(config, alert, event_type)
         if sound:

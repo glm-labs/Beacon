@@ -204,6 +204,94 @@ function renderProfileTokenScopes(profile) {
     }
 }
 
+function splitPushoverDevices(value) {
+    /*
+     * Turn "iphone, ipad" (or the saved "iphone,ipad") into a list of names.
+     */
+    return String(value || "")
+        .split(/[\s,]+/)
+        .map(function (name) { return name.trim(); })
+        .filter(function (name, index, names) {
+            return name && names.indexOf(name) === index;
+        });
+}
+
+function renderPushoverDeviceOptions(devices) {
+    /*
+     * Offer the devices Pushover knows as checkboxes. Ticking one writes the
+     * names into the text field, which is what Save sends.
+     */
+    const container = $("#profile-pushover-device-options").empty();
+    const chosen = splitPushoverDevices($("#profile-pushover-devices").val());
+
+    devices.forEach(function (name) {
+        const checkbox = $("<input>", {type: "checkbox", value: name})
+            .addClass("profile-pushover-device-checkbox")
+            .prop("checked", chosen.indexOf(name) !== -1);
+
+        $("<label>")
+            .addClass("profile-pushover-device-option")
+            .append(checkbox)
+            .append($("<span>").text(name))
+            .appendTo(container);
+    });
+
+    container.prop("hidden", devices.length === 0);
+
+    const unknown = chosen.filter(function (name) {
+        return devices.indexOf(name) === -1;
+    });
+
+    if (unknown.length) {
+        setProfileInlineStatus(
+            "#profile-pushover-devices-status",
+            i18n.t("profile.pushover_devices.unknown", {names: unknown.join(", ")}),
+            true
+        );
+    } else if (!devices.length) {
+        setProfileInlineStatus("#profile-pushover-devices-status", i18n.t("profile.pushover_devices.none"), true);
+    } else {
+        setProfileInlineStatus("#profile-pushover-devices-status", i18n.t("profile.pushover_devices.loaded"), false);
+    }
+}
+
+function loadPushoverDevices() {
+    /*
+     * Ask Pushover (through Beacon) which devices belong to the key in the
+     * form. Saves nothing.
+     */
+    setProfileInlineStatus("#profile-pushover-devices-status", i18n.t("profile.pushover_devices.loading"), false);
+
+    apiPost(
+        "/api/profile/pushover/devices",
+        {pushover_user_key: $("#profile-pushover").val() || null},
+        function (response) {
+            renderPushoverDeviceOptions(response.devices || []);
+        },
+        function (xhr) {
+            const body = xhr.responseJSON || {};
+            $("#profile-pushover-device-options").empty().prop("hidden", true);
+            setProfileInlineStatus(
+                "#profile-pushover-devices-status",
+                body.message || i18n.t("profile.pushover_devices.failed"),
+                true
+            );
+        }
+    );
+}
+
+function syncPushoverDevicesFromOptions() {
+    /*
+     * Write the ticked devices into the text field.
+     */
+    const names = $(".profile-pushover-device-checkbox:checked").map(function () {
+        return $(this).val();
+    }).get();
+
+    $("#profile-pushover-devices").val(names.join(", "));
+    setProfileInlineStatus("#profile-pushover-devices-status", i18n.t("profile.pushover_devices.save_hint"), false);
+}
+
 function loadProfile() {
     /*
      * Load current user profile and render all profile sections.
@@ -221,6 +309,9 @@ function loadProfile() {
         $("#profile-slack").val(profile.slack_user_id || "");
         $("#profile-mattermost").val(profile.mattermost_user_id || "");
         $("#profile-pushover").val(profile.pushover_user_key || "");
+        $("#profile-pushover-devices").val(splitPushoverDevices(profile.pushover_devices).join(", "));
+        $("#profile-pushover-device-options").empty().prop("hidden", true);
+        setProfileInlineStatus("#profile-pushover-devices-status", "", false);
         $("#profile-notify-shift-start-email").prop(
             "checked",
             profile.notify_oncall_shift_start_email !== false
@@ -274,6 +365,7 @@ function saveProfile() {
             slack_user_id: $("#profile-slack").val() || null,
             mattermost_user_id: $("#profile-mattermost").val() || null,
             pushover_user_key: $("#profile-pushover").val() || null,
+            pushover_devices: $("#profile-pushover-devices").val() || null,
             notify_oncall_shift_start_email: $("#profile-notify-shift-start-email").is(":checked"),
             notify_oncall_shift_end_email: $("#profile-notify-shift-end-email").is(":checked"),
             notify_oncall_shift_start_mattermost: $("#profile-notify-shift-start-mattermost").is(":checked")
@@ -566,6 +658,8 @@ $(document).on("click", "#create-profile-token", createProfileToken);
 $(document).on("click", "#copy-profile-token", copyProfileToken);
 $(document).on("click", "#change-profile-password", changeProfilePassword);
 $(document).on("click", "#save-profile", saveProfile);
+$(document).on("click", "#profile-pushover-load-devices", loadPushoverDevices);
+$(document).on("change", ".profile-pushover-device-checkbox", syncPushoverDevicesFromOptions);
 $(document).on("click", "#save-profile-top", saveProfile);
 $(document).on("click", "#save-active-group", saveActiveGroup);
 $(document).on(

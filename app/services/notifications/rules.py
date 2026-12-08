@@ -798,6 +798,9 @@ def build_direct_channel_config(delivery):
 
     if delivery.method == NOTIFICATION_METHOD_PUSHOVER:
         config["target"] = getattr(delivery.user, "pushover_user_key", None)
+        # Only these devices of the account get the page, so someone who
+        # shares a Pushover account does not get (or acknowledge) it.
+        config["device"] = getattr(delivery.user, "pushover_devices", None)
 
     return config
 

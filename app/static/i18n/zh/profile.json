@@ -231,5 +231,15 @@
   "profile.oncall.next_backup": "后续升级后备班次",
   "profile.oncall.no_next_backup": "所选前瞻窗口内没有后续升级后备班次。",
   "profile.push.device_placeholder": "我的笔记本、工作手机...",
-  "profile.rules.pushover": "Pushover"
+  "profile.rules.pushover": "Pushover",
+  "profile.fields.pushover_devices": "Pushover 设备",
+  "profile.fields.pushover_devices_help": "只有 Pushover 账户中的这些设备会收到告警。留空表示所有设备。",
+  "profile.pushover_devices.all": "所有设备",
+  "profile.pushover_devices.load": "加载设备",
+  "profile.pushover_devices.loading": "正在查询 Pushover...",
+  "profile.pushover_devices.loaded": "勾选应接收告警的设备，然后保存。",
+  "profile.pushover_devices.none": "Pushover 没有此密钥的活动设备。",
+  "profile.pushover_devices.unknown": "Pushover 不认识：{names}。修正前告警将发送失败。",
+  "profile.pushover_devices.failed": "无法加载设备。",
+  "profile.pushover_devices.save_hint": "保存个人资料后生效。"
 }

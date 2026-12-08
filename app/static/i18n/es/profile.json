@@ -231,5 +231,15 @@
   "profile.oncall.next_backup": "Próximos turnos de respaldo de escalado",
   "profile.oncall.no_next_backup": "No hay próximos turnos de respaldo de escalado en la ventana seleccionada.",
   "profile.push.device_placeholder": "Mi portátil, teléfono de trabajo...",
-  "profile.rules.pushover": "Pushover"
+  "profile.rules.pushover": "Pushover",
+  "profile.fields.pushover_devices": "Dispositivos de Pushover",
+  "profile.fields.pushover_devices_help": "Solo estos dispositivos de tu cuenta de Pushover reciben alertas. Vacío significa todos.",
+  "profile.pushover_devices.all": "Todos los dispositivos",
+  "profile.pushover_devices.load": "Cargar dispositivos",
+  "profile.pushover_devices.loading": "Consultando a Pushover...",
+  "profile.pushover_devices.loaded": "Marca los dispositivos que deben recibir alertas y guarda.",
+  "profile.pushover_devices.none": "Pushover no tiene dispositivos activos para esta clave.",
+  "profile.pushover_devices.unknown": "Pushover no conoce: {names}. Las alertas fallarán hasta que lo corrijas.",
+  "profile.pushover_devices.failed": "No se pudieron cargar los dispositivos.",
+  "profile.pushover_devices.save_hint": "Guarda el perfil para aplicarlo."
 }
