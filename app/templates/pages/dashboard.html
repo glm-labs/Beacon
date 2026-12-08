@@ -1,4 +1,4 @@
-<script src="/static/js/pages/dashboard.js"></script>
+<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/overview.css') }}">
 <div class="first-div-page-layout page-stack">
   {% set summary_id = "overview-alerts-summary" %}

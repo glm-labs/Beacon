@@ -210,6 +210,15 @@ body.md-theme .view {
   min-width: 0;
 }
 
+/* Every page is in the document; the router shows one (inline style plus
+   .view-visible). Until it has run, keep them all hidden: layout classes
+   such as .first-div-page-layout set display: flex with a stronger selector
+   than `.view { display: none; }`, which made Business Services and
+   Heartbeats show on every page while the scripts loaded. */
+body.md-theme .view:not(.view-visible) {
+  display: none;
+}
+
 body.md-theme .first-div-page-layout,
 body.md-theme .page-stack {
   display: flex;

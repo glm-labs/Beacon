@@ -31,5 +31,6 @@ def test_no_template_links_a_static_file_with_a_leading_slash():
 def test_login_page_links_font_awesome_without_a_double_slash(client):
     html = client.get("/login").get_data(as_text=True)
 
-    assert 'href="/static/css/vendor/fontawesome/all.min.css"' in html
+    # The asset version is appended as ?v=... (app/static_assets.py).
+    assert 'href="/static/css/vendor/fontawesome/all.min.css?v=' in html
     assert "/static//" not in html

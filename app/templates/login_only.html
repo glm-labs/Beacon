@@ -13,11 +13,11 @@
     <script>
     window.__BEACON_UI__ = { theme: "system" };
     </script>
-    <script src="/static/js/core/theme.js"></script>
-    <link rel="stylesheet" href="/static/css/login.css">
-    <link rel="stylesheet" href="/static/css/oncall.css">
-    <link rel="stylesheet" href="/static/css/material.css">
-    <link rel="stylesheet" href="/static/css/theme_dark.css">
+    <script src="{{ url_for('static', filename='js/core/theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/oncall.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/material.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme_dark.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/fontawesome/all.min.css') }}">
     <script>
  window.__BEACON_I18N__ = {
@@ -28,10 +28,10 @@
  </script>
  <script src="{{ url_for('static', filename='js/core/i18n.js') }}"></script>
 
- <script src="/static/js/vendor/jquery-3.7.1.min.js"></script>
-    <script src="/static/js/core/api.js"></script>
-    <script src="/static/js/core/auth.js"></script>
-    <script src="/static/js/pages/login.js"></script>
+ <script src="{{ url_for('static', filename='js/vendor/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/core/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/core/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/pages/login.js') }}"></script>
 </head>
 <body class="md-theme login-shell">
 <div class="login-page">
@@ -40,7 +40,7 @@
             <a href="/" class="login-brand-link" title="Beacon">
                 <img
                     class="login-brand-logo"
-                    src="/static/images/beacon-icon.svg"
+                    src="{{ url_for('static', filename='images/beacon-icon.svg') }}"
                     alt=""
                 >
                 <span class="login-brand-name">Beacon</span>
