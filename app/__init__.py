@@ -6,6 +6,7 @@ from app.db import init_database
 from app.modules.logger import setup_json_logging
 from app.i18n import register_i18n
 from app.middleware import enforce_api_authentication
+from app.static_assets import register_static_assets
 from app.views.admin_users_view import admin_users_bp
 from app.views.audit_logs_view import audit_logs_bp
 from app.views.alerts_view import alerts_bp
@@ -56,6 +57,7 @@ def create_app(log_role=None):
     flask_app = Flask(__name__)
     flask_app.config.from_object(Config)
     register_i18n(flask_app)
+    register_static_assets(flask_app)
     setup_json_logging(flask_app, log_role=log_role)
 
     flask_app.register_error_handler(IntegrityError, handle_integrity_error)
@@ -72,10 +74,11 @@ def create_app(log_role=None):
         connect: /healthz must work even when the database is down
         (otherwise Kubernetes would restart a healthy pod for no
         reason), and /readyz manages its own connection explicitly so
-        it can return a clean 503 on DB errors.
+        it can return a clean 503 on DB errors. Static files never touch
+        the database either, and a page loads dozens of them.
         """
 
-        if request.path not in HEALTH_PATHS:
+        if request.path not in HEALTH_PATHS and request.endpoint != "static":
             if db.is_closed():
                 db.connect()
 
